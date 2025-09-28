@@ -1,89 +1,97 @@
-Algorithms Implemented
+# Divide and Conquer Algorithms. Assignment 1
 
-MergeSort with insertion sort cutoff and reusable buffer
+## ✅ Algorithms Implemented
+- **MergeSort**
+    - Insertion sort cutoff (`n <= 16`)
+    - Reusable buffer to minimize allocations
+- **QuickSort**
+    - Randomized pivot
+    - Tail recursion optimization (always recurse on smaller partition)
+- **Deterministic Select (Median-of-Medians)**
+    - Guaranteed linear-time selection
+    - Group-of-5 pivot strategy
+- **Closest Pair of Points (2D)**
+    - Divide-and-conquer with strip scanning
 
-QuickSort with randomized pivot and tail recursion optimization (smaller-first recursion)
+**Metrics collected:**
+- Runtime (ns)
+- Recursion depth
+- Number of comparisons
+- Number of allocations
 
-Deterministic Select (Median-of-Medians) for guaranteed linear-time selection
+---
 
-Closest Pair of Points (2D) using divide-and-conquer and strip scanning
+## 🏗 Architecture Notes
 
-Metrics collected: runtime (ns), recursion depth, number of comparisons, number of allocations.
+### Recursion depth control
+- QuickSort always recurses on the **smaller partition** → depth ≤ `O(log n)`
+- Deterministic Select recurses only into the **side containing the k-th element**, and prefers the smaller side
 
-Architecture Notes
+### Memory allocations
+- MergeSort reuses a **single buffer** to avoid repeated allocations
+- Closest Pair reuses arrays for strip checking
 
-Recursion depth control:
+### Cutoffs
+- MergeSort switches to **Insertion Sort** for small subarrays → improves **cache efficiency**
 
-QuickSort always recurses on the smaller partition, so depth ≤ O(log n).
+---
 
-Deterministic Select recurses only into the side containing the k-th element (and prefers the smaller side).
+## 📊 Recurrence Analyses
 
-Memory allocations:
+### MergeSort
+- Recurrence:  
+  `T(n) = 2T(n/2) + Θ(n)`
+- Master Theorem Case 2:  
+  `f(n) = Θ(n) = Θ(n^log₂2)`
+- Result:  
+  **Θ(n log n)**
 
-MergeSort uses a single reusable buffer, reducing repeated allocations.
+### QuickSort (expected case)
+- Recurrence:  
+  `T(n) = T(αn) + T((1−α)n) + Θ(n)`  
+  (α chosen randomly)
+- Expected depth: `O(log n)`
+- Runtime:  
+  **Average Θ(n log n)**  
+  **Worst-case Θ(n²)**
 
-Closest Pair reuses arrays for strip checking.
+### Deterministic Select (Median-of-Medians)
+- Recurrence:  
+  `T(n) = T(n/5) + T(7n/10) + Θ(n)`
+- Akra–Bazzi intuition → dominated by linear term
+- Result:  
+  **Θ(n)**
 
-Cutoffs:
+### Closest Pair of Points (2D)
+- Recurrence:  
+  `T(n) = 2T(n/2) + Θ(n)`
+- Same as MergeSort
+- Result:  
+  **Θ(n log n)**
 
-MergeSort switches to Insertion Sort for small subarrays, improving cache efficiency.
+---
 
-Recurrence Analyses
+## 📈 Experimental Results
 
-MergeSort
+### How experiments were run
+- CLI program generated CSV results for each algorithm
+- Metrics measured:
+    - Runtime
+    - Recursion depth
+    - Comparisons vs input size
 
-Recurrence: T(n) = 2T(n/2) + Θ(n)
+### Discussion of constants
+- Insertion sort cutoff → speeds up MergeSort for small `n` (cache locality)
+- Randomized QuickSort → fast in practice, though duplicates may slow it down
+- Median-of-Medians Select → Θ(n) guaranteed but **higher constants** (slower than sorting for small `n`)
+- Closest Pair → follows `n log n` scaling, but **strip-check overhead** is noticeable on small inputs
 
-Master Theorem Case 2: f(n) = Θ(n) = Θ(n^log₂2)
+---
 
-⇒ T(n) = Θ(n log n)
+## 📝 Summary
+- **MergeSort, QuickSort, Closest Pair** → experimental results matched theoretical Θ(n log n) scaling
+- **Deterministic Select** → linear scaling confirmed, but slower for small inputs compared to sorting
+- **Constant factors** (cache, memory allocation, JVM GC) influenced performance
+- **Recursion depth** bounded as expected (`QuickSort ≤ ~2 log₂n`)
 
-QuickSort (expected)
-
-Recurrence: T(n) = T(αn) + T((1−α)n) + Θ(n), where α is random
-
-Expected height O(log n), so average runtime Θ(n log n), worst case Θ(n²)
-
-Deterministic Select (Median-of-Medians)
-
-Recurrence: T(n) = T(n/5) + T(7n/10) + Θ(n)
-
-Akra–Bazzi intuition → dominated by linear term
-
-⇒ T(n) = Θ(n)
-
-Closest Pair of Points (2D)
-
-Recurrence: T(n) = 2T(n/2) + Θ(n)
-
-Same as MergeSort
-
-⇒ T(n) = Θ(n log n)
-
-Experimental Results
-
-How experiments were run
-
-CLI program generated CSV results for each algorithm.
-
-Measured runtime, recursion depth, comparisons vs input size.
-
-Discussion of constants
-
-Insertion sort cutoff speeds up MergeSort for small n due to cache locality.
-
-Randomized QuickSort is fast in practice, though duplicates can slow it down.
-
-Median-of-Medians (Select) guarantees Θ(n) but has higher constants → slower than sorting for small n.
-
-Closest Pair shows n log n scaling but strip-check overhead is visible for small n.
-
-Summary
-
-Theory matched experiments for MergeSort, QuickSort, and Closest Pair (n log n scaling observed).
-
-Deterministic Select: linear scaling confirmed, but slower than sorting for small inputs.
-
-Constant factors (cache, memory allocation, JVM GC) affected performance in practice.
-
-Recursion depth bounded as expected (QuickSort ≤ ~2 log₂n).
+---
