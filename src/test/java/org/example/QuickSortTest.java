@@ -9,6 +9,21 @@ import java.util.Random;
 class QuickSortTest {
 
     @Test
+    void testEmptyArray() {
+        int[] arr = {};
+        QuickSort.sort(arr.clone());
+        assertArrayEquals(new int[]{}, arr);
+    }
+
+    @Test
+    void testDuplicates() {
+        int[] arr = {5, 5, 5, 5};
+        QuickSort.sort(arr);
+        assertArrayEquals(new int[]{5, 5, 5, 5}, arr);
+    }
+
+
+    @Test
     void testSmallArray() {
         int[] arr = {9, 4, 7, 3, 1, 5};
         Metrics m = new Metrics();

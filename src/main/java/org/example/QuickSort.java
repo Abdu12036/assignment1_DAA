@@ -7,12 +7,22 @@ public class QuickSort {
     private static final int CUTOFF = 16;
     private static final Random RAND = new Random();
 
+    public static void sort(int[] arr) {
+        Metrics dummy = new Metrics();
+        sort(arr, dummy);
+    }
+
     public static void sort(int[] arr, Metrics metrics) {
         sort(arr, 0, arr.length - 1, metrics);
     }
 
     private static void sort(int[] arr, int left, int right, Metrics metrics) {
         metrics.enterRecursion();
+
+        if (right - left < 10) {
+            insertionSort(arr, left, right);
+            return;
+        }
 
         if (right - left + 1 <= CUTOFF) {
             insertionSort(arr, left, right, metrics);
@@ -62,6 +72,19 @@ public class QuickSort {
         swap(arr, i, right);
         return i;
     }
+
+    private static void insertionSort(int[] arr, int left, int right) {
+        for (int i = left + 1; i <= right; i++) {
+            int key = arr[i];
+            int j = i - 1;
+            while (j >= left && arr[j] > key) {
+                arr[j + 1] = arr[j];
+                j--;
+            }
+            arr[j + 1] = key;
+        }
+    }
+
 
     private static void insertionSort(int[] arr, int left, int right, Metrics metrics) {
         for (int i = left + 1; i <= right; i++) {

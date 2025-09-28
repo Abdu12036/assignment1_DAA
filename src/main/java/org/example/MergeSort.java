@@ -4,6 +4,10 @@ public class MergeSort {
 
     private static final int CUTOFF = 16;
 
+    public static void sort(int[] arr) {
+        sort(arr, new Metrics());
+    }
+
     public static void sort(int[] arr, Metrics metrics) {
         int[] buffer = new int[arr.length];
         sort(arr, buffer, 0, arr.length - 1, metrics);
@@ -21,10 +25,17 @@ public class MergeSort {
         int mid = left + (right - left) / 2;
         sort(arr, buffer, left, mid, metrics);
         sort(arr, buffer, mid + 1, right, metrics);
-        merge(arr, buffer, left, mid, right, metrics);
 
+        if (arr[mid] <= arr[mid + 1]) {
+            metrics.exitRecursion();
+            return;
+        }
+
+        merge(arr, buffer, left, mid, right, metrics);
         metrics.exitRecursion();
     }
+
+
 
     private static void insertionSort(int[] arr, int left, int right, Metrics metrics) {
         for (int i = left + 1; i <= right; i++) {

@@ -5,10 +5,25 @@ import java.util.Arrays;
 public class DeterministicSelect {
 
     public static int select(int[] arr, int k, Metrics metrics) {
+        if (arr == null || arr.length == 0) {
+            throw new IllegalArgumentException("Array is empty");
+        }
         if (k < 0 || k >= arr.length) {
             throw new IllegalArgumentException("k out of bounds");
         }
+
+        if (arr.length <= 5) {
+            metrics.incAllocations();
+            int[] copy = arr.clone();
+            Arrays.sort(copy);
+            return copy[k];
+        }
+
         return select(arr, 0, arr.length - 1, k, metrics);
+    }
+
+    public static int select(int[] arr, int k) {
+        return select(arr, k, new Metrics());
     }
 
     private static int select(int[] arr, int left, int right, int k, Metrics metrics) {

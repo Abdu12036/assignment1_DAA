@@ -9,6 +9,27 @@ import java.util.Random;
 class DeterministicSelectTest {
 
     @Test
+    void testTinyArray() {
+        int[] arr = {7, 2, 5};
+        int result = DeterministicSelect.select(arr, 1);
+        assertEquals(5, result); // sorted {2,5,7}, k=1 → 5
+    }
+
+    @Test
+    void testDuplicates() {
+        int[] arr = {4, 4, 4, 4, 4};
+        int result = DeterministicSelect.select(arr, 2);
+        assertEquals(4, result); // always 4
+    }
+
+    @Test
+    void testNormalCase() {
+        int[] arr = {9, 1, 7, 3, 5};
+        int result = DeterministicSelect.select(arr, 2);
+        assertEquals(5, result); // sorted {1,3,5,7,9}, k=2 → 5
+    }
+
+    @Test
     void testSimple() {
         int[] arr = {7, 2, 9, 4, 1};
         Metrics m = new Metrics();
